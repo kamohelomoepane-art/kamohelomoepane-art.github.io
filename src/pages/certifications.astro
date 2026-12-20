@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import StatusTag from '../components/StatusTag.astro';
+import Evidence from '../components/Evidence.astro';
 import { getCollection } from 'astro:content';
 import { statusOrder } from '../lib/profile';
 const items = (await getCollection('certifications')).sort((a, b) => a.data.order - b.data.order);
@@ -11,7 +12,7 @@ const items = (await getCollection('certifications')).sort((a, b) => a.data.orde
     <p class="lead">Each item shows its real status: Planned, In Progress or Completed.</p>
     <h2>Roadmap</h2>
     <div class="roadmap">
-      {statusOrder.map((s) => (
+      {statusOrder.filter((s) => items.some((c) => c.data.status === s)).map((s) => (
         <div class="card"><h3>{s}</h3>
           <ul class="plain">{items.filter((c) => c.data.status === s).map((c) => <li>{c.data.title}</li>)}</ul>
         </div>
@@ -26,7 +27,8 @@ const items = (await getCollection('certifications')).sort((a, b) => a.data.orde
           <p class="muted">{c.data.provider}</p>
           {c.data.statement && <p class="statement">{c.data.statement}</p>}
           {c.data.topics.length > 0 && <ul class="plain">{c.data.topics.map((t) => <li>{t}</li>)}</ul>}
-          {c.data.evidenceUrl && <p><a href={c.data.evidenceUrl} rel="noopener">View evidence</a></p>}
+          <Evidence items={c.data.evidence} label="View certificate" />
+          {c.data.evidenceUrl && <p><a href={c.data.evidenceUrl} rel="noopener">{c.data.evidenceUrlLabel ?? 'Verify online'}</a></p>}
         </article>
       ))}
     </div>

@@ -1,0 +1,14 @@
+---
+const { items, label = 'View certificate' } = Astro.props;
+---
+{items.length > 0 && (
+  <details class="inner evidence">
+    <summary>{label}{items.length > 1 ? ` (${items.length})` : ''}</summary>
+    {items.map((e) => (
+      <figure>
+        <img src={e.src} alt={e.alt} width="1200" height="927" loading="lazy" decoding="async" />
+        {e.caption && <figcaption>{e.caption}</figcaption>}
+      </figure>
+    ))}
+  </details>
+)}

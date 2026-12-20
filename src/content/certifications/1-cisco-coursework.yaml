@@ -1,10 +1,20 @@
 title: Cisco Networking Academy coursework
 provider: Cisco Networking Academy
 status: Completed
-date: CCNA 3 course certificate, February 2026
+date: "CCNA 1: November 2023. CCNA 2: January 2025. CCNA 3: February 2026."
 statement: "Cisco Networking Academy: CCNA 1, CCNA 2 and CCNA 3 coursework (CCNA 3 course certificate: February 2026). This is not the professional Cisco CCNA certification; I have not yet written the exam."
 topics:
   - "CCNA 1: IP addressing, subnetting, OSI layers, TCP/IP, basic device configuration"
   - "CCNA 2: VLANs, inter-VLAN routing, STP, EtherChannel, wireless LAN"
   - "CCNA 3: OSPF, ACLs, NAT, network security fundamentals, automation concepts"
+evidence:
+  - src: /images/evidence/cisco-introduction-to-networks.webp
+    alt: "Cisco Networking Academy certificate of course completion for CCNA: Introduction to Networks, issued 20 November 2023"
+    caption: "CCNA: Introduction to Networks, issued 20 November 2023"
+  - src: /images/evidence/cisco-switching-routing-wireless-essentials.webp
+    alt: "Cisco Networking Academy certificate of course completion for CCNA: Switching, Routing, and Wireless Essentials, issued 16 January 2025"
+    caption: "CCNA: Switching, Routing, and Wireless Essentials, issued 16 January 2025"
+  - src: /images/evidence/cisco-enterprise-networking-security-automation.webp
+    alt: "Cisco Networking Academy certificate of course completion for CCNA: Enterprise Networking, Security, and Automation, issued 16 February 2026"
+    caption: "CCNA: Enterprise Networking, Security, and Automation, issued 16 February 2026"
 order: 1

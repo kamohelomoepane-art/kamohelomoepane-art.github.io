@@ -7,6 +7,7 @@ const entries = (await getCollection('learning')).sort((a, b) => b.data.month.lo
   <div class="container page">
     <h1>Currently Learning</h1>
     <p class="lead">A short log of what I am working on, updated monthly.</p>
+    {entries.length === 0 && <p class="notice">Nothing here yet. Monthly updates will appear on this page.</p>}
     <ul class="clean grid" style="max-width: 48rem">
       {entries.map((e) => (
         <li class="card"><p class="muted small">{e.data.month}</p><h2 style="margin-top:0">{e.data.title}</h2><p>{e.data.progress}</p></li>

@@ -7,6 +7,7 @@ import { z } from 'astro/zod';
 
 const status = z.enum(['Planned', 'In Progress', 'Completed']);
 const dateText = z.string(); // free text such as "July 2026" or "2023 to 2026"
+const evidence = z.array(z.object({ src: z.string(), alt: z.string(), caption: z.string().optional() })).default([]);
 
 const profile = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/profile' }),
@@ -44,6 +45,7 @@ const education = defineCollection({
     note: z.string().optional(),
     modules: z.array(z.object({ year: z.string(), items: z.array(z.string()) })).default([]),
     distinctions: z.array(z.string()).default([]),
+    evidence,
     order: z.number(),
   }),
 });
@@ -57,7 +59,9 @@ const certifications = defineCollection({
     date: dateText.optional(),
     statement: z.string().optional(), // required wording, shown exactly as written
     topics: z.array(z.string()).default([]),
-    evidenceUrl: z.string().url().optional(),
+    evidenceUrl: z.string().url().optional(), // an online verification link
+    evidenceUrlLabel: z.string().optional(),
+    evidence, // certificate images you choose to publish, stored in public/images/evidence/
     order: z.number(),
   }),
 });

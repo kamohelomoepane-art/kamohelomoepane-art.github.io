@@ -1,6 +1,12 @@
 title: Google AI Essentials Certificate
 provider: CAPACITI (a division of UVU Africa)
 status: Completed
-date: July 2026
+date: June 2026
 topics: [AI fundamentals, Prompt engineering, Responsible AI use, Practical use of generative AI tools]
+evidenceUrl: https://coursera.org/verify/specialization/4V7GGFFYBVX5
+evidenceUrlLabel: Verify this certificate on Coursera
+evidence:
+  - src: /images/evidence/google-ai-essentials.webp
+    alt: "Google AI Essentials specialization certificate delivered via Coursera, dated 29 June 2026"
+    caption: "Google AI Essentials, dated 29 June 2026"
 order: 2
