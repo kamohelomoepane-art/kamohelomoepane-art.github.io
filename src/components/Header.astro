@@ -1,0 +1,78 @@
+---
+import { navGroups, topLinks } from '../data/nav';
+const { profile, path } = Astro.props;
+const here = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/">{profile.name}</a>
+    <nav class="desktop-nav" aria-label="Main">
+      <a class="nav-link" href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a>
+      {navGroups.map((g, i) => (
+        <div class="nav-group">
+          <button class="nav-btn" aria-expanded="false" aria-controls={`panel-${i}`}>{g.label} <span aria-hidden="true">&#9662;</span></button>
+          <ul class="nav-panel" id={`panel-${i}`} hidden>
+            {g.links.map((l) => <li><a href={l.href} aria-current={here(l.href) ? 'page' : undefined}>{l.label}</a></li>)}
+          </ul>
+        </div>
+      ))}
+      {topLinks.map((l) => <a class="nav-link" href={l.href} aria-current={here(l.href) ? 'page' : undefined}>{l.label}</a>)}
+      {profile.cvExists && <a class="btn small-btn" href={profile.cvFile} download>Download CV</a>}
+    </nav>
+    <button class="icon-btn theme-btn" type="button" aria-label="Switch between light and dark mode">Theme</button>
+    <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <a href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a>
+    {navGroups.map((g) => (
+      <section>
+        <h2>{g.label}</h2>
+        {g.links.map((l) => <a href={l.href} aria-current={here(l.href) ? 'page' : undefined}>{l.label}</a>)}
+      </section>
+    ))}
+    <h2>More</h2>
+    {topLinks.map((l) => <a href={l.href} aria-current={here(l.href) ? 'page' : undefined}>{l.label}</a>)}
+    {profile.cvExists && <p><a class="btn" href={profile.cvFile} download>Download CV</a></p>}
+  </div>
+</header>
+
+<script>
+  const menuBtn = document.querySelector<HTMLButtonElement>('.menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  function setMenu(open: boolean) {
+    if (!menuBtn || !menu) return;
+    menu.hidden = !open;
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.textContent = open ? 'Close' : 'Menu';
+    document.body.classList.toggle('no-scroll', open);
+  }
+  menuBtn?.addEventListener('click', () => setMenu(menu?.hidden ?? false));
+
+  const groups = Array.from(document.querySelectorAll<HTMLButtonElement>('.nav-btn'));
+  function closeGroups(except?: HTMLButtonElement) {
+    groups.forEach((b) => {
+      if (b === except) return;
+      b.setAttribute('aria-expanded', 'false');
+      document.getElementById(b.getAttribute('aria-controls')!)!.hidden = true;
+    });
+  }
+  groups.forEach((b) => b.addEventListener('click', () => {
+    const panel = document.getElementById(b.getAttribute('aria-controls')!)!;
+    const open = panel.hidden;
+    closeGroups(b);
+    panel.hidden = !open;
+    b.setAttribute('aria-expanded', String(open));
+  }));
+  document.addEventListener('click', (e) => {
+    if (!(e.target as HTMLElement).closest('.nav-group')) closeGroups();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { closeGroups(); setMenu(false); }
+  });
+
+  document.querySelector('.theme-btn')?.addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+</script>

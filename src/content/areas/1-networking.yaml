@@ -1,0 +1,8 @@
+title: Networking and Infrastructure
+currentKnowledge: [IP addressing and subnetting, OSI and TCP/IP models, VLANs and inter-VLAN routing, "STP, EtherChannel and wireless LAN basics", "OSPF, ACLs and NAT basics"]
+learningGoals: [Build hands-on lab experience, Strengthen routing and switching skills]
+certifications:
+  - { name: Professional Cisco CCNA certification exam, status: Planned }
+plannedProjects: [To be added]
+futureGoals: [Network engineering, IT infrastructure and systems administration]
+order: 1

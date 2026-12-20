@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import { getCollection } from 'astro:content';
+import { getProfile } from '../lib/profile';
+
+const profile = await getProfile();
+const certs = await getCollection('certifications');
+const count = (s: string) => certs.filter((c) => c.data.status === s).length;
+const learning = (await getCollection('learning')).sort((a, b) => b.data.month.localeCompare(a.data.month)).slice(0, 3);
+---
+<Base home title={`${profile.name} | IT Graduate, Networking and IT Support`} description={profile.intro}>
+  <div class="container">
+    <section class="hero">
+      <div>
+        <p class="terminal" aria-hidden="true">{profile.terminalLine}</p>
+        <h1>{profile.name}</h1>
+        <p class="headline">{profile.headline}</p>
+        <p class="prose">{profile.intro}</p>
+        <div class="btn-row">
+          {profile.cvExists && <a class="btn" href={profile.cvFile} download>Download CV</a>}
+          <a class={profile.cvExists ? 'btn secondary' : 'btn'} href="/contact/">Contact</a>
+        </div>
+      </div>
+      <Photo profile={profile} />
+    </section>
+
+    <section aria-labelledby="featured">
+      <h2 id="featured">Featured</h2>
+      <div class="grid three">
+        <a class="card stretch" href="/where-im-heading/"><h3>Where I'm Heading</h3><p>Four areas I am working towards: networking, cloud, cybersecurity and DevOps.</p></a>
+        <a class="card stretch" href="/certifications/"><h3>Certifications and Training</h3><p>{count('Completed')} completed, {count('In Progress')} in progress, {count('Planned')} planned.</p></a>
+        <a class="card stretch" href="/projects/"><h3>Projects and Labs</h3><p>Advanced Diploma projects and lab write-ups are coming in 2027.</p></a>
+      </div>
+    </section>
+
+    {learning.length > 0 && (
+      <section aria-labelledby="learning">
+        <h2 id="learning">Currently learning</h2>
+        <ul class="clean grid">
+          {learning.map((e) => <li class="card"><h3>{e.data.title}</h3><p class="muted small">{e.data.month}</p><p>{e.data.progress}</p></li>)}
+        </ul>
+        <p><a href="/learning/">See the full learning log</a></p>
+      </section>
+    )}
+  </div>
+</Base>

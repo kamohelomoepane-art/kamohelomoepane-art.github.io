@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import { getCollection, getEntry, render } from 'astro:content';
+import { getProfile } from '../lib/profile';
+
+const profile = await getProfile();
+const story = await getEntry('story', 'about');
+const { Content } = await render(story!);
+const items = (await getCollection('timeline')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="About and My Journey" description="My story, and a timeline of my IT studies, coursework and what comes next.">
+  <div class="container page">
+    <h1>About and My Journey</h1>
+    <div class="grid" style="grid-template-columns: minmax(0, 1fr);">
+      <div class="prose"><Content /></div>
+    </div>
+    <div style="max-width: 15rem; margin-top: 1.5rem"><Photo profile={profile} /></div>
+    <h2>Timeline</h2>
+    <ol class="timeline">
+      {items.map((t) => (
+        <li class={t.data.state.toLowerCase()}>
+          <span class="when">{t.data.date}</span>
+          <h3>{t.data.title} <span class={`tag ${t.data.state.toLowerCase()}`}>{t.data.state}</span></h3>
+          {t.data.detail && <p class="small muted">{t.data.detail}</p>}
+        </li>
+      ))}
+    </ol>
+  </div>
+</Base>

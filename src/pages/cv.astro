@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { getProfile } from '../lib/profile';
+const profile = await getProfile();
+---
+<Base title="CV" description="Download the latest CV of Kamohelo Moepane, IT graduate.">
+  <div class="container page">
+    <h1>CV</h1>
+    <p class="lead">My CV summarises my education, certifications and training. This website adds the detail behind it.</p>
+    {profile.cvExists ? (
+      <>
+        <div class="btn-row"><a class="btn" href={profile.cvFile} download>Download CV</a></div>
+        {profile.cvUpdated && <p class="muted">Last updated: {profile.cvUpdated}</p>}
+      </>
+    ) : (
+      <p class="notice">My CV will be available here soon. In the meantime, please contact me.</p>
+    )}
+  </div>
+</Base>

@@ -1,0 +1,9 @@
+title: Cloud Computing
+currentKnowledge: [Studying for AWS Cloud Practitioner. No hands-on cloud experience yet.]
+learningGoals: [Understand core cloud concepts, Learn the basics of AWS and Azure]
+certifications:
+  - { name: AWS Cloud Practitioner, status: In Progress }
+  - { name: Microsoft AZ-900, status: Planned }
+plannedProjects: [To be added]
+futureGoals: [Cloud engineering]
+order: 2

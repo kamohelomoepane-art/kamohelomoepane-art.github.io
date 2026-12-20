@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import StatusTag from '../../components/StatusTag.astro';
+import { getCollection } from 'astro:content';
+const cats = (await getCollection('categories')).sort((a, b) => a.data.order - b.data.order);
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const catTitle = (id: string) => cats.find((c) => c.id === id)?.data.title ?? id;
+---
+<Base title="Projects and Labs" description="Academic projects, planned labs and write-ups, organised by category and clearly labelled by type.">
+  <div class="container page">
+    <h1>Projects and Labs</h1>
+    <p class="notice">Advanced Diploma projects and lab write-ups are coming in 2027.</p>
+    <p class="lead">Every item shows its type, so academic work, guided exercises and self-directed work are never mixed up.</p>
+    <div class="chips" role="group" aria-label="Filter by category">
+      <button class="chip" type="button" data-cat="all" aria-pressed="true">All</button>
+      {cats.map((c) => <button class="chip" type="button" data-cat={c.id} aria-pressed="false">{c.data.title}</button>)}
+    </div>
+    <div class="grid two" id="project-list">
+      {projects.map((p) => (
+        <article class="card" data-cat={p.data.category.id}>
+          <div class="meta"><span class="tag">{p.data.type}</span><StatusTag status={p.data.status} /></div>
+          <h2><a href={`/projects/${p.id}/`}>{p.data.title}</a></h2>
+          <p class="muted small">{catTitle(p.data.category.id)}</p>
+          <p>{p.data.summary}</p>
+        </article>
+      ))}
+    </div>
+    <p id="empty" class="notice" hidden>Nothing in this category yet.</p>
+  </div>
+</Base>
+<script>
+  const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('.chip'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('#project-list article'));
+  const empty = document.getElementById('empty');
+  chips.forEach((chip) => chip.addEventListener('click', () => {
+    const cat = chip.dataset.cat;
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+    let shown = 0;
+    cards.forEach((card) => { const ok = cat === 'all' || card.dataset.cat === cat; card.hidden = !ok; if (ok) shown++; });
+    if (empty) empty.hidden = shown > 0;
+  }));
+</script>

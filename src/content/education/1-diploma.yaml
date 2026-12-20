@@ -1,0 +1,14 @@
+title: Diploma in Information Technology (Support Services)
+level: NQF Level 6
+institution: Nelson Mandela University
+years: 2023 to 2026
+note: Requirements completed on 30 November 2026. The qualification will be conferred at a forthcoming graduation ceremony.
+modules:
+  - year: Year 1
+    items: [Information Systems 1A, Information Systems 1B, Development Software I, Information Technology Skills I, "Systems Software I: Networks"]
+  - year: Year 2
+    items: [Information Systems II, Support Services II, Systems Software II, Communication Networks II A, Communication Networks II B]
+  - year: Year 3
+    items: [Communication Networks III A, Business Intelligence Fundamentals, Information Systems III, Installation Management III, Support Services III]
+distinctions: [Information Systems 1A, Information Systems II, Communication Networks II A]
+order: 1

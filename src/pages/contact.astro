@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { getProfile } from '../lib/profile';
+const profile = await getProfile();
+---
+<Base title="Contact" description="How to contact Kamohelo Moepane: email, phone and LinkedIn.">
+  <div class="container page">
+    <h1>Contact</h1>
+    <p class="lead">I am looking for my first IT role or internship. Please get in touch.</p>
+    <ul class="clean grid" style="max-width: 32rem">
+      {profile.showEmail && <li class="card"><p class="label" style="margin-top:0">Email</p><a href={`mailto:${profile.email}`}>{profile.email}</a></li>}
+      {profile.showPhone && <li class="card"><p class="label" style="margin-top:0">Phone</p><a href={`tel:${profile.phoneLink}`}>{profile.phoneDisplay}</a></li>}
+      <li class="card"><p class="label" style="margin-top:0">LinkedIn</p><a href={profile.linkedin} rel="me noopener">{profile.linkedin.replace('https://www.', '')}</a></li>
+      <li class="card"><p class="label" style="margin-top:0">GitHub</p><a href={profile.github} rel="me noopener">{profile.github.replace('https://', '')}</a></li>
+    </ul>
+  </div>
+</Base>

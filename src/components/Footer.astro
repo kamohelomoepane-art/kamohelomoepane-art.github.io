@@ -1,0 +1,15 @@
+---
+const { profile } = Astro.props;
+---
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <strong>{profile.name}</strong>
+    <ul class="footer-links">
+      {profile.showEmail && <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>}
+      {profile.showPhone && <li><a href={`tel:${profile.phoneLink}`}>{profile.phoneDisplay}</a></li>}
+      <li><a href={profile.linkedin} rel="me noopener">LinkedIn</a></li>
+      <li><a href={profile.github} rel="me noopener">GitHub</a></li>
+    </ul>
+    {profile.cvUpdated && <p class="small muted">CV last updated: {profile.cvUpdated}</p>}
+  </div>
+</footer>

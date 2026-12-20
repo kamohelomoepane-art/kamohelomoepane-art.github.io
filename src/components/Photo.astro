@@ -1,0 +1,6 @@
+---
+const { profile } = Astro.props;
+---
+{profile.photo
+  ? <img class="photo" src={profile.photo} alt={profile.photoAlt ?? `Photo of ${profile.name}`} width="480" height="480" />
+  : <div class="photo monogram" aria-hidden="true">KM</div>}

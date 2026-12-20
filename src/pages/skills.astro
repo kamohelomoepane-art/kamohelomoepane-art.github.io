@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const groups = (await getCollection('skills')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Skills" description="My skills, grouped honestly: core foundations, areas I am learning next, and other tools I am familiar with.">
+  <div class="container page">
+    <h1>Skills</h1>
+    <div class="grid" style="max-width: 48rem">
+      {groups.map((g) => (
+        <section class="card skills-group">
+          <h2>{g.data.group}</h2>
+          {g.data.description && <p class="muted">{g.data.description}</p>}
+          <ul>{g.data.items.map((i) => <li>{i}</li>)}</ul>
+        </section>
+      ))}
+    </div>
+  </div>
+</Base>

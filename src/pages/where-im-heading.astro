@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import StatusTag from '../components/StatusTag.astro';
+import { getCollection } from 'astro:content';
+const areas = (await getCollection('areas')).sort((a, b) => a.data.order - b.data.order);
+const lists: [string, 'currentKnowledge' | 'learningGoals' | 'plannedProjects' | 'futureGoals'][] = [
+  ['Current knowledge', 'currentKnowledge'], ['Learning goals', 'learningGoals'],
+  ['Planned projects', 'plannedProjects'], ['Future goals', 'futureGoals'],
+];
+---
+<Base title="Where I'm Heading" description="The four areas I am working towards: networking and infrastructure, cloud, cybersecurity, and DevOps and automation.">
+  <div class="container page">
+    <h1>Where I'm Heading</h1>
+    <p class="lead">These are areas I am working towards. They are not areas of work experience.</p>
+    <div class="grid two">
+      {areas.map((a) => (
+        <details class="card">
+          <summary>{a.data.title}</summary>
+          {lists.slice(0, 2).map(([label, key]) => (<><p class="label">{label}</p><ul class="plain">{a.data[key].map((i) => <li>{i}</li>)}</ul></>))}
+          <p class="label">Certifications being pursued</p>
+          {a.data.certifications.length ? (
+            <ul class="clean">{a.data.certifications.map((c) => <li style="margin-bottom:.4rem">{c.name} <StatusTag status={c.status} /></li>)}</ul>
+          ) : <p class="muted">To be added</p>}
+          {lists.slice(2).map(([label, key]) => (<><p class="label">{label}</p><ul class="plain">{a.data[key].map((i) => <li>{i}</li>)}</ul></>))}
+        </details>
+      ))}
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,5 @@
+---
+const { status } = Astro.props;
+const cls = String(status).toLowerCase().replace(/\s+/g, '-');
+---
+<span class={`tag ${cls}`}>{status}</span>

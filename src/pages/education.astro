@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const items = (await getCollection('education')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Education" description="My qualifications: Diploma in Information Technology (Support Services), Higher Certificate in Information Technology and National Senior Certificate.">
+  <div class="container page">
+    <h1>Education</h1>
+    <div class="grid" style="max-width: 48rem">
+      {items.map((e) => (
+        <article class="card">
+          <h2>{e.data.title}</h2>
+          <p class="muted">{e.data.level}, {e.data.institution}, {e.data.years}</p>
+          {e.data.note && <p>{e.data.note}</p>}
+          {e.data.distinctions.length > 0 && (<><p class="label">Module distinctions</p><ul class="plain">{e.data.distinctions.map((d) => <li>{d}</li>)}</ul></>)}
+          {e.data.modules.length > 0 && (
+            <details class="inner"><summary>Modules</summary>
+              {e.data.modules.map((m) => (<><p class="label">{m.year}</p><ul class="plain">{m.items.map((i) => <li>{i}</li>)}</ul></>))}
+            </details>
+          )}
+        </article>
+      ))}
+    </div>
+  </div>
+</Base>
