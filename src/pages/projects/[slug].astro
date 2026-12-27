@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import Badge from '../../components/Badge.astro';
+import { getCollection, getEntry, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  return (await getCollection('projects')).map((p) => ({ params: { slug: p.id }, props: { project: p } }));
+}
+const { project } = Astro.props;
+const d = project.data;
+const category = await getEntry(d.category);
+const { Content } = await render(project);
+const sections: [string, string | undefined][] = [
+  ['Objective', d.objective], ['Problem addressed', d.problem], ['My role and contribution', d.role],
+  ['Technical environment', d.environment], ['Implementation process', d.implementation], ['Configuration notes', d.configuration],
+  ['Challenges', d.challenges], ['Troubleshooting process', d.troubleshooting],
+  ['Results', d.results], ['Lessons learned', d.lessons], ['Future improvements', d.improvements],
+];
+---
+<Base title={d.title} description={d.summary}>
+  <div class="container">
+    <div class="page-head">
+      <p><a href="/projects/">Back to Projects and Labs</a></p>
+      <p class="eyebrow">{category?.data.title}</p>
+      <h1 style="font-size:clamp(2rem,5vw,3.2rem)">{d.title}</h1>
+      <p class="lead">{d.summary}</p>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap"><span class="badge">{d.type}</span><Badge label={d.status} /></div>
+    </div>
+    <dl class="summary-box">
+      {d.started && <><dt>Started</dt><dd>{d.started}</dd></>}
+      {d.completed && <><dt>Completed</dt><dd>{d.completed}</dd></>}
+      {d.tools.length > 0 && <><dt>Tools</dt><dd>{d.tools.join(', ')}</dd></>}
+      <dt>Category</dt><dd>{category?.data.title}</dd>
+    </dl>
+    <div class="prose section tight">
+      <Content />
+      {sections.filter(([, v]) => v).map(([label, v]) => (<><h2>{label}</h2><p>{v}</p></>))}
+      {d.screenshots.length > 0 && <h2>Screenshots</h2>}
+      {d.screenshots.map((s) => <figure><img src={s.src} alt={s.alt} loading="lazy" />{s.caption && <figcaption>{s.caption}</figcaption>}</figure>)}
+      {d.diagrams.length > 0 && <h2>Diagrams</h2>}
+      {d.diagrams.map((s) => <figure><img src={s.src} alt={s.alt} loading="lazy" />{s.caption && <figcaption>{s.caption}</figcaption>}</figure>)}
+      {d.links.length > 0 && <><h2>Links</h2><ul class="plain">{d.links.map((l) => <li><a href={l.url} rel="noopener">{l.label}</a></li>)}</ul></>}
+    </div>
+  </div>
+</Base>

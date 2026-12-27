@@ -1,0 +1,40 @@
+---
+// The "network map": solid nodes are what I know, dashed nodes are what I am working towards.
+---
+<div class="map-box">
+  <svg class="map-wide" viewBox="0 0 760 230" role="img" aria-label="Network map. Networking, IT Support and Information Systems are connected to the centre as my foundation. Cloud, Security and DevOps are dashed, showing areas I am working towards.">
+    <g>
+      <path class="map-line" d="M190 45 C 290 45, 300 115, 345 115" />
+      <path class="map-line" d="M190 115 L 345 115" />
+      <path class="map-line" d="M190 185 C 290 185, 300 115, 345 115" />
+      <path class="map-line dashed" d="M415 115 C 460 115, 470 45, 570 45" />
+      <path class="map-line dashed" d="M415 115 L 570 115" />
+      <path class="map-line dashed" d="M415 115 C 460 115, 470 185, 570 185" />
+    </g>
+    <g class="node"><rect x="20" y="25" width="170" height="40" rx="8" /><text x="105" y="45">Networking</text></g>
+    <g class="node"><rect x="20" y="95" width="170" height="40" rx="8" /><text x="105" y="115">IT Support</text></g>
+    <g class="node"><rect x="20" y="165" width="170" height="40" rx="8" /><text x="105" y="185">Information Systems</text></g>
+    <g class="hub"><circle class="pulse" cx="380" cy="115" r="32" /><circle cx="380" cy="115" r="32" /><text x="380" y="115">KM</text></g>
+    <g class="node dashed"><rect x="570" y="25" width="170" height="40" rx="8" /><text x="655" y="45">Cloud</text></g>
+    <g class="node dashed"><rect x="570" y="95" width="170" height="40" rx="8" /><text x="655" y="115">Security</text></g>
+    <g class="node dashed"><rect x="570" y="165" width="170" height="40" rx="8" /><text x="655" y="185">DevOps</text></g>
+  </svg>
+  <svg class="map-tall" viewBox="0 0 320 400" role="img" aria-label="Network map. Networking, IT Support and Information Systems are connected to the centre as my foundation. Cloud, Security and DevOps are dashed, showing areas I am working towards.">
+    <g>
+      <path class="map-line" d="M60 62 C 60 110, 160 110, 160 150" />
+      <path class="map-line" d="M160 62 L 160 150" />
+      <path class="map-line" d="M260 62 C 260 110, 160 110, 160 150" />
+      <path class="map-line dashed" d="M160 210 C 160 250, 60 250, 60 290" />
+      <path class="map-line dashed" d="M160 210 L 160 290" />
+      <path class="map-line dashed" d="M160 210 C 160 250, 260 250, 260 290" />
+    </g>
+    <g class="node"><rect x="10" y="22" width="100" height="44" rx="8" /><text x="60" y="44">Networking</text></g>
+    <g class="node"><rect x="110" y="22" width="100" height="44" rx="8" /><text x="160" y="44">IT Support</text></g>
+    <g class="node"><rect x="210" y="22" width="100" height="44" rx="8" /><text x="260" y="36">Information</text><text x="260" y="54">Systems</text></g>
+    <g class="hub"><circle class="pulse" cx="160" cy="180" r="30" /><circle cx="160" cy="180" r="30" /><text x="160" y="180">KM</text></g>
+    <g class="node dashed"><rect x="10" y="290" width="100" height="44" rx="8" /><text x="60" y="312">Cloud</text></g>
+    <g class="node dashed"><rect x="110" y="290" width="100" height="44" rx="8" /><text x="160" y="312">Security</text></g>
+    <g class="node dashed"><rect x="210" y="290" width="100" height="44" rx="8" /><text x="260" y="312">DevOps</text></g>
+  </svg>
+  <p class="map-legend"><span>Solid: what I know</span><span>Dashed: what I am working towards</span></p>
+</div>

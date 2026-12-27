@@ -1,0 +1,5 @@
+---
+const { label } = Astro.props;
+const cls = String(label).toLowerCase().replace(/\s+/g, '-');
+---
+<span class={`badge ${cls}`}>{label}</span>

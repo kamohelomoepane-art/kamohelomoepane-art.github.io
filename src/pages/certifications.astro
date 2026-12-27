@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Badge from '../components/Badge.astro';
+import Evidence from '../components/Evidence.astro';
+import { getCollection } from 'astro:content';
+const items = (await getCollection('certifications')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Certifications and Training" description="Completed certificates and course certificates, each with the document to view.">
+  <div class="container">
+    <div class="page-head">
+      <p class="eyebrow">Background</p>
+      <h1>Certifications and Training</h1>
+      <p class="lead">Completed certificates and course certificates only.</p>
+    </div>
+    <div class="ledger section tight">
+      {items.map((c) => (
+        <article class="ledger-row" data-reveal>
+          <div class="ledger-when">{c.data.kind}{c.data.date && <><br />{c.data.date}</>}</div>
+          <div class="ledger-main">
+            <h2>{c.data.title}</h2>
+            <p class="muted">{c.data.provider}</p>
+            {c.data.statement && <p class="statement-box">{c.data.statement}</p>}
+            {c.data.topics.length > 0 && <details class="more"><summary>What it covered</summary><ul class="plain">{c.data.topics.map((t) => <li>{t}</li>)}</ul></details>}
+            <Evidence items={c.data.evidence} label="View certificate" />
+            {c.data.evidenceUrl && <p><a href={c.data.evidenceUrl} rel="noopener">{c.data.evidenceUrlLabel ?? 'Verify online'}</a></p>}
+          </div>
+          <div class="ledger-side"><Badge label="Completed" /></div>
+        </article>
+      ))}
+    </div>
+  </div>
+</Base>

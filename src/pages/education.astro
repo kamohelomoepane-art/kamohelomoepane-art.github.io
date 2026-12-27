@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Badge from '../components/Badge.astro';
+import Evidence from '../components/Evidence.astro';
+import { getCollection } from 'astro:content';
+const items = (await getCollection('education')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Education" description="My qualifications: Diploma in Information Technology (Support Services), Higher Certificate in Information Technology (User Support Services), and my next step.">
+  <div class="container">
+    <div class="page-head">
+      <p class="eyebrow">Background</p>
+      <h1>Education</h1>
+      <p class="lead">My qualifications and the documents that support them.</p>
+    </div>
+    <div class="ledger section tight">
+      {items.map((e) => (
+        <article class="ledger-row" data-reveal>
+          <div class="ledger-when">{e.data.years}</div>
+          <div class="ledger-main">
+            <h2>{e.data.title}</h2>
+            <p class="muted">{[e.data.level, e.data.institution].filter(Boolean).join(', ')}</p>
+            {e.data.note && <p>{e.data.note}</p>}
+            {e.data.distinctions.length > 0 && (<><p class="label">Module distinctions</p><ul class="plain">{e.data.distinctions.map((d) => <li>{d}</li>)}</ul></>)}
+            {e.data.modules.length > 0 && (
+              <details class="more"><summary>Modules</summary>
+                {e.data.modules.map((m) => (<><p class="label">{m.year}</p><ul class="plain">{m.items.map((i) => <li>{i}</li>)}</ul></>))}
+              </details>
+            )}
+            <Evidence items={e.data.evidence} label="View document" />
+            {e.data.pendingDocument && <p class="pending">{e.data.pendingDocument}</p>}
+          </div>
+          <div class="ledger-side"><Badge label={e.data.status} /></div>
+        </article>
+      ))}
+    </div>
+  </div>
+</Base>

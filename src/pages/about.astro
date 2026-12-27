@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection, getEntry, render } from 'astro:content';
+import { getProfile } from '../lib/profile';
+
+const profile = await getProfile();
+const story = await getEntry('story', 'about');
+const { Content } = await render(story!);
+const timeline = (await getCollection('timeline')).sort((a, b) => a.data.order - b.data.order);
+const skills = (await getCollection('skills')).sort((a, b) => a.data.order - b.data.order);
+const learning = (await getCollection('learning')).sort((a, b) => b.data.month.localeCompare(a.data.month));
+const photo = '/images/kamohelo-square.webp';
+---
+<Base title="About and My Journey" description="My story, what drew me to networking and IT support, and where I want my IT career to go.">
+  <div class="container">
+    <div class="page-head">
+      <p class="eyebrow">About</p>
+      <h1>About and My Journey</h1>
+      <p class="lead">Where I started, what I have learned so far and where I am heading.</p>
+    </div>
+    <div class="about-grid section tight">
+      <aside class="about-aside">
+        <div class="about-photo"><img src={photo} alt={profile.photoAlt ?? `Photo of ${profile.name}`} width="800" height="800" loading="lazy" /></div>
+        <p style="margin-top:1rem"><strong>{profile.name}</strong></p>
+        {story!.data.direction.length > 0 && (<><p class="label">Working towards</p><ul class="direction">{story!.data.direction.map((d) => <li>{d}</li>)}</ul></>)}
+      </aside>
+      <div>
+        <div class="chapters"><Content /></div>
+
+        <h2 style="margin-top:4rem" data-reveal>Timeline</h2>
+        <ol class="timeline">
+          {timeline.map((t) => (
+            <li class={t.data.state.toLowerCase()}>
+              <span class="when">{t.data.date}</span>
+              <h3>{t.data.title} <span class={`badge ${t.data.state.toLowerCase()}`}>{t.data.state}</span></h3>
+              {t.data.detail && <p class="small muted">{t.data.detail}</p>}
+            </li>
+          ))}
+        </ol>
+
+        <h2 style="margin-top:4rem" data-reveal>What I work with</h2>
+        <dl class="skills-list" data-reveal>
+          {skills.map((g) => (
+            <div><dt>{g.data.group}</dt><dd>{g.data.items.join(', ')}{g.data.description && <span class="note">{g.data.description}</span>}</dd></div>
+          ))}
+        </dl>
+
+        {learning.length > 0 && (
+          <>
+            <h2 style="margin-top:4rem" data-reveal>Currently learning</h2>
+            <div class="terminal-panel" data-reveal>
+              <div class="bar">learning-log</div>
+              {learning.map((e) => <p><span class="prompt">&gt;</span> {e.data.month} {e.data.title}: {e.data.progress}</p>)}
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+  </div>
+</Base>

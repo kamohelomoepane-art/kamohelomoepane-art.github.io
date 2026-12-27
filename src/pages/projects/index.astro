@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import Badge from '../../components/Badge.astro';
+import { getCollection } from 'astro:content';
+const cats = (await getCollection('categories')).sort((a, b) => a.data.order - b.data.order);
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Projects and Labs" description="Practical networking labs, website and AI-assisted projects, and academic projects, each clearly labelled by type.">
+  <div class="container">
+    <div class="page-head">
+      <p class="eyebrow">Work</p>
+      <h1>Projects and Labs</h1>
+      <p class="lead">A place to document practical work as I complete it. Every item says what kind of work it is.</p>
+    </div>
+    {cats.map((c) => {
+      const items = projects.filter((p) => p.data.category.id === c.id);
+      return (
+        <section class="cat-section" aria-labelledby={`cat-${c.id}`}>
+          <div class="cat-head" data-reveal><h2 id={`cat-${c.id}`}>{c.data.title}</h2><p>{c.data.description}</p></div>
+          {items.length === 0 && <div class="empty-panel" data-reveal><p>{c.data.emptyMessage}</p></div>}
+          {items.map((p) => (
+            <article class="case lift" data-reveal>
+              <div class="feature-media case-media" aria-hidden="true">{p.data.screenshots[0] ? '' : 'Screenshots and diagrams will be added here'}</div>
+              <div class="case-body">
+                <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.75rem"><span class="badge">{p.data.type}</span><Badge label={p.data.status} /></div>
+                <h3><a href={`/projects/${p.id}/`}>{p.data.title}</a></h3>
+                <p>{p.data.summary}</p>
+                {p.data.tools.length > 0 && <ul class="tags">{p.data.tools.map((t) => <li>{t}</li>)}</ul>}
+              </div>
+            </article>
+          ))}
+        </section>
+      );
+    })}
+  </div>
+</Base>

@@ -7,6 +7,7 @@ const rules = [
   { re: /Motlatsi/i, msg: 'The first name "Motlatsi" must not appear on the site.' },
   { re: /FNB/i, msg: 'FNB App Academy must not be mentioned until you confirm it.' },
   { re: /Mathematics/i, msg: 'Matric Mathematics must not appear.' },
+  { re: /National Senior Certificate|Castle Bridge|\bNSC\b|0003165252085|225006723|16 March 2000/i, msg: 'No NSC, ID number, student number or birth date may appear on the site.' },
   { re: /AWS Certified/i, msg: 'Never claim an AWS certification you do not hold.' },
   { re: /\bpercent|\b\d{1,3}\s?%/i, msg: 'No skill percentages or bars.', contentOnly: true },
 ];

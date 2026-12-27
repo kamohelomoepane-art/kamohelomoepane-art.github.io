@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths() {
+  return (await getCollection('knowledge')).map((e) => ({ params: { slug: e.id }, props: { entry: e } }));
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+---
+<Base title={d.title} description={d.summary}>
+  <div class="container">
+    <div class="page-head">
+      <p><a href="/knowledge/">Back to Knowledge Base</a></p>
+      <p class="eyebrow">{d.topic}</p>
+      <h1 style="font-size:clamp(2rem,5vw,3.2rem)">{d.title}</h1>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center"><span class="badge">{d.origin}</span><span class="muted small">{d.date}</span></div>
+      {d.origin === 'Not my own work' && <p class="notice">This entry is not my own work. Source: {d.source}</p>}
+    </div>
+    <div class="prose section tight"><Content /></div>
+  </div>
+</Base>

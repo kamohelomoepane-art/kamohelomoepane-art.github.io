@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const entries = await getCollection('knowledge');
+---
+<Base title="Knowledge Base" description="Technical write-ups and notes about what I am learning, each labelled as my own work or not.">
+  <div class="container">
+    <div class="page-head">
+      <p class="eyebrow">Work</p>
+      <h1>Knowledge Base</h1>
+      <p class="lead">Technical write-ups and notes on what I am learning. Every entry says whether it is my own work.</p>
+    </div>
+    <div class="ledger section tight">
+      {entries.map((e) => (
+        <article class="ledger-row" data-reveal>
+          <div class="ledger-when">{e.data.date}</div>
+          <div class="ledger-main"><h2><a href={`/knowledge/${e.id}/`}>{e.data.title}</a></h2><p>{e.data.summary}</p></div>
+          <div class="ledger-side"><span class="badge">{e.data.topic}</span><span class="badge">{e.data.origin}</span></div>
+        </article>
+      ))}
+    </div>
+  </div>
+</Base>

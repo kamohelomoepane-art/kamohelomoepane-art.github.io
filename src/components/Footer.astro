@@ -1,0 +1,23 @@
+---
+import { navGroups, aboutLink, topLinks } from '../data/nav';
+const { profile } = Astro.props;
+const links = [aboutLink, ...navGroups.flatMap((g) => g.links), ...topLinks];
+---
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <strong>{profile.name}</strong>
+      <p class="small" style="margin-top:.5rem">IT graduate{profile.location ? `, ${profile.location}` : ''}.</p>
+      {profile.cvUpdated && <p class="small">CV last updated: {profile.cvUpdated}</p>}
+    </div>
+    <ul class="footer-links" aria-label="Site pages">
+      {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+    </ul>
+    <ul class="footer-links" aria-label="Contact">
+      {profile.showEmail && <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>}
+      {profile.showPhone && <li><a href={`tel:${profile.phoneLink}`}>{profile.phoneDisplay}</a></li>}
+      <li><a href={profile.linkedin} rel="me noopener">LinkedIn</a></li>
+      <li><a href={profile.github} rel="me noopener">GitHub</a></li>
+    </ul>
+  </div>
+</footer>

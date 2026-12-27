@@ -1,0 +1,47 @@
+<script is:inline>
+  (function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var tl = document.querySelector('.timeline');
+    if (tl) {
+      var items = [].slice.call(tl.querySelectorAll('li'));
+      if (reduce) { tl.style.setProperty('--p', '1'); }
+      else {
+        tl.classList.add('anim');
+        var ticking = false;
+        var update = function () {
+          ticking = false;
+          var r = tl.getBoundingClientRect();
+          var p = Math.max(0, Math.min(1, (window.innerHeight * 0.65 - r.top) / r.height));
+          tl.style.setProperty('--p', p.toFixed(3));
+          items.forEach(function (li) {
+            var t = li.getBoundingClientRect().top - r.top + 10;
+            li.classList.toggle('reached', t <= p * r.height);
+          });
+        };
+        var req = function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+        window.addEventListener('scroll', req, { passive: true });
+        window.addEventListener('resize', req);
+        update();
+      }
+    }
+    if (reduce || !('IntersectionObserver' in window)) return;
+    var els = [].slice.call(document.querySelectorAll('[data-reveal]'));
+    var seen = new Map();
+    els.forEach(function (el) {
+      var i = seen.get(el.parentNode) || 0;
+      seen.set(el.parentNode, i + 1);
+      el.style.setProperty('--d', Math.min(i, 5) * 70 + 'ms');
+      el.classList.add('rv');
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target;
+        el.classList.add('in');
+        io.unobserve(el);
+        setTimeout(function () { el.classList.remove('rv', 'in'); el.style.removeProperty('--d'); }, 1100);
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+</script>

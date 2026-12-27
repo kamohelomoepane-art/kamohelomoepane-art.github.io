@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import { getProfile } from '../lib/profile';
+const profile = await getProfile();
+---
+<Base title="CV" description="Download or view the latest CV of Kamohelo Moepane, IT graduate.">
+  <div class="container">
+    <div class="page-head">
+      <p class="eyebrow">CV</p>
+      <h1>CV</h1>
+      <p class="lead">My CV summarises my education, certifications and training. This website gives the detail behind it.</p>
+    </div>
+    <div class="cv-grid section tight">
+      <div>
+        {profile.cvExists ? (
+          <>
+            <div class="btn-row" style="margin-top:0">
+              <a class="btn" href={profile.cvFile} download>Download CV (PDF)</a>
+              <a class="btn secondary" href={profile.cvFile} target="_blank" rel="noopener">View online</a>
+            </div>
+            {profile.cvUpdated && <p class="muted" style="margin-top:1rem">Last updated: {profile.cvUpdated}</p>}
+          </>
+        ) : (
+          <p class="muted">The latest version of my CV will be published here as a PDF.</p>
+        )}
+      </div>
+      {profile.cvExists ? (
+        <div class="doc-card"><p class="label" style="margin-top:0">Latest CV</p><object class="pdf-frame" data={profile.cvFile} type="application/pdf" aria-label="CV preview"></object><p class="small muted" style="margin-top:1rem">If the preview does not appear, use the buttons to open or download the PDF.</p></div>
+      ) : (
+        <div class="doc-card placeholder"><p class="label" style="margin-top:0">Latest CV</p><p>My CV will be available here soon.</p></div>
+      )}
+    </div>
+  </div>
+</Base>

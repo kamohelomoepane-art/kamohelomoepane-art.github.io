@@ -1,0 +1,15 @@
+---
+// Shows documents you chose to publish, as readable images behind one button.
+const { items, label = 'View document' } = Astro.props;
+---
+{items.length > 0 && (
+  <details class="reveal-doc">
+    <summary>{label}{items.length > 1 ? ` (${items.length})` : ''}</summary>
+    {items.map((e) => (
+      <figure>
+        <img src={e.src} alt={e.alt} width="1000" height="1000" loading="lazy" decoding="async" />
+        {e.caption && <figcaption>{e.caption}</figcaption>}
+      </figure>
+    ))}
+  </details>
+)}

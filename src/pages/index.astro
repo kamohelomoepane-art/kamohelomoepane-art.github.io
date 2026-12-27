@@ -1,0 +1,121 @@
+---
+import Base from '../layouts/Base.astro';
+import NetworkMap from '../components/NetworkMap.astro';
+import Badge from '../components/Badge.astro';
+import { getCollection } from 'astro:content';
+import { getProfile } from '../lib/profile';
+
+const profile = await getProfile();
+const byOrder = (a: any, b: any) => a.data.order - b.data.order;
+const education = (await getCollection('education')).sort(byOrder);
+const certs = (await getCollection('certifications')).sort(byOrder);
+const core = (await getCollection('skills')).find((s) => s.data.group === 'Core');
+const categories = (await getCollection('categories')).sort(byOrder);
+const projects = (await getCollection('projects')).sort(byOrder);
+const featured = projects[0];
+const emptyCats = categories.filter((c) => !projects.some((p) => p.data.category.id === c.id));
+const learning = (await getCollection('learning')).sort((a, b) => b.data.month.localeCompare(a.data.month)).slice(0, 3);
+const diploma = education[0];
+---
+<Base home title={`${profile.name} | IT Graduate, Networking and IT Support`} description={profile.intro}>
+  <section class="hero-dark">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">IT Graduate{profile.location ? `, ${profile.location}` : ''}</p>
+        <h1>{profile.name}</h1>
+        <p class="hero-headline">{profile.headline}</p>
+        <p class="hero-intro">{profile.intro}</p>
+        <div class="btn-row">
+          <a class="btn" href="/contact/">Contact me</a>
+          {profile.cvExists ? <a class="btn secondary" href={profile.cvFile} download>Download CV</a> : <a class="btn secondary" href="/about/">About me</a>}
+        </div>
+      </div>
+      <figure class="hero-photo">
+        {profile.photo
+          ? <img src={profile.photo} alt={profile.photoAlt ?? `Photo of ${profile.name}`} width="960" height="1200" fetchpriority="high" />
+          : <div class="monogram" aria-hidden="true">KM</div>}
+      </figure>
+    </div>
+    <div class="container map-wrap"><NetworkMap /></div>
+  </section>
+
+  <section class="section" aria-labelledby="glance">
+    <div class="container glance-grid">
+      <div data-reveal>
+        <p class="eyebrow" id="glance">At a glance</p>
+        <p class="statement">I have always wanted to understand what happens behind the technology we use every day.</p>
+      </div>
+      <dl class="glance" data-reveal>
+        <div><dt>Qualification</dt><dd>{diploma.data.title}<br /><span class="muted small">{diploma.data.note}</span></dd></div>
+        {core && <div><dt>Foundation</dt><dd>{core.data.items.join(', ')}</dd></div>}
+        <div><dt>Certificates</dt><dd>{certs.map((c) => c.data.title).join(', ')}</dd></div>
+        {profile.location && <div><dt>Based in</dt><dd>{profile.location}</dd></div>}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section tight" aria-labelledby="work">
+    <div class="container">
+      <div class="section-head" data-reveal><h2 id="work">Work</h2><a href="/projects/">All projects and labs</a></div>
+      {featured && (
+        <article class="feature lift" data-reveal>
+          <div class="feature-media" aria-hidden="true">{featured.data.screenshots[0] ? '' : 'Screenshots and diagrams will be added here'}</div>
+          <div class="feature-body">
+            <ul class="tags"><li>{featured.data.type}</li><li>{featured.data.status}</li></ul>
+            <h3><a href={`/projects/${featured.id}/`}>{featured.data.title}</a></h3>
+            <p>{featured.data.summary}</p>
+            <p><a href={`/projects/${featured.id}/`}>Read the project</a></p>
+          </div>
+        </article>
+      )}
+      <div class="tiles">
+        {emptyCats.map((c) => <div class="tile" data-reveal><h3>{c.data.title}</h3><p>{c.data.emptyMessage}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight" aria-labelledby="edu">
+    <div class="container">
+      <div class="section-head" data-reveal><h2 id="edu">Education and certificates</h2><a href="/education/">Education</a> <a href="/certifications/">Certifications</a></div>
+      <div class="ledger">
+        {education.map((e) => (
+          <div class="ledger-row" data-reveal>
+            <div class="ledger-when">{e.data.years}</div>
+            <div class="ledger-main"><h3><a href="/education/">{e.data.title}</a></h3><p class="muted">{[e.data.level, e.data.institution].filter(Boolean).join(', ')}</p></div>
+            <div class="ledger-side"><Badge label={e.data.status} /></div>
+          </div>
+        ))}
+        {certs.map((c) => (
+          <div class="ledger-row" data-reveal>
+            <div class="ledger-when">{c.data.kind}</div>
+            <div class="ledger-main"><h3><a href="/certifications/">{c.data.title}</a></h3><p class="muted">{c.data.provider}</p></div>
+            <div class="ledger-side"><Badge label="Completed" /></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {learning.length > 0 && (
+    <section class="section tight" aria-labelledby="learning">
+      <div class="container">
+        <div class="section-head" data-reveal><h2 id="learning">Currently learning</h2></div>
+        <div class="terminal-panel" data-reveal>
+          <div class="bar">learning-log</div>
+          {learning.map((e) => <p><span class="prompt">&gt;</span> {e.data.month} {e.data.title}: {e.data.progress}</p>)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="band">
+    <div class="container" data-reveal>
+      <h2>Looking for my first IT role or internship.</h2>
+      <p class="lead">If you would like to talk, I would be glad to hear from you.</p>
+      <div class="btn-row">
+        {profile.showEmail && <a class="btn" href={`mailto:${profile.email}`}>Email me</a>}
+        <a class="btn secondary" href={profile.linkedin} rel="me noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</Base>
