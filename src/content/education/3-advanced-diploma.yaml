@@ -1,8 +1,13 @@
 title: Advanced Diploma in Information Technology
 level: NQF Level 7
+institution: Nelson Mandela University
 years: "2027"
 status: Provisionally accepted
-note: Not yet registered or studying.
+note: Provisional admission letter dated 1 September 2026. Not yet registered or studying.
 modules: []
 distinctions: []
+evidence:
+  - src: /images/documents/advanced-diploma-letter.webp
+    alt: "Nelson Mandela University letter dated 1 September 2026 confirming provisional academic admission to the Advanced Diploma in Information Technology for January 2027. Student number and home address are covered."
+    caption: "Provisional admission letter, 1 September 2026 (student number and home address covered)"
 order: 3
